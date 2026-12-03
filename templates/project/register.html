@@ -1,0 +1,14 @@
+{%extends 'project/base.html'%}
+{%block title%} {{home}} {%endblock%}
+{%block content%}
+{%load static%}
+<h3> create an account </h3>
+<hr />
+<form method="post" enctype="multipart/form-data">
+{{user_form.as_p}}
+{{account_form.as_p}}
+{%csrf_token%}
+{{form.as_table}}
+<input type="submit" value="sign up">
+</form>
+{%endblock%}

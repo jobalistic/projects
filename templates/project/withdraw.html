@@ -1,0 +1,13 @@
+{%extends 'project/base.html'%}
+{%block title%} {{register}} {%endblock%}
+{%block content%}
+<h2> withdraw Money </h2>
+<form method="post">
+{%csrf_token%}
+<input type="number" name="amount" step="0.01" min="0.01" placeholder="enter amount" required />
+<button type="submit"> withdraw </button>
+</form>
+{%if error%}
+<p>{{error}}</p>
+{%endif%}
+{%endblock%}

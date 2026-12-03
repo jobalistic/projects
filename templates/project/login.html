@@ -1,0 +1,13 @@
+{%extends 'project/base.html'%}
+{%block title%} {{home}} {%endblock%}
+{%load static%}
+{%block content%}
+<h2> this is the login page </h2>
+<li> enter your username and password to login </li>
+
+<form method="post">
+{%csrf_token%}
+{{form.as_p}}
+<button type="submit"> Login</button>
+</form>
+{%endblock%}

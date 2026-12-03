@@ -1,0 +1,14 @@
+{%extends 'project/base.html'%}
+{%block title%} {{register}} {%endblock%}
+{%block content%}
+<h2> Transfer Money </h2>
+<form method="post">
+{%csrf_token%}
+<input type="text" name="account_number" placeholder="recipient account number" required />
+<input type="number" name="amount" step="0.01" min="0.01" placeholder="enter amount" required />
+<button type="submit"> Transfer </button>
+</form>
+{%if error%}
+<p> {{error}} </p>
+{%endif%}
+{%endblock%}

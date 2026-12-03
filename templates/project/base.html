@@ -1,0 +1,21 @@
+<title> {%block title%} {%endblock%} </title>
+<body>
+<li><a href="{% url 'login'%}"> login </a></li>
+<li><a href="{% url 'sign'%}"> sign up </a></li>
+<hr>
+
+
+{%if user.is_authenticated%}
+<li><a href="{% url 'index' %}"> Home Page </a></li>
+<li><a href="{% url 'transfer' %}"> transfer </a></li>
+<li><a href="{% url 'deposit' %}"> deposit </a></li>
+<li><a href="{% url 'withdraw' %}"> withdraw </a></li>
+<li><a href="{% url 'logout' %}"> logout </a></li>
+<li><a href="{% url 'logout'%}"> logout </a></li>
+{%endif%}
+{%block content%}
+{%endblock%}
+<footer>
+<p>copy 2026 banking app,inc. </p>
+</footer>
+</body>

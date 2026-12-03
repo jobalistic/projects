@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+{%if account.picture%}
+<img src="{{account.picture.url}}"
+style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:3px solid#007bff;" />
+{%else%}
+<div style="width:100px; height:100px; border-radius:50%; background:#007bff; color:white; display:flex; align-items:center; justify-content: center; font-size:40px; font-weight:bold;">
+{{request.user.username|first|upper}}
+</div>
+{%endif%}
+<h2><i>{{request.user.username}} To Glofe's Online Banking </i></h2>
+<h2> HI, {{request.user.username}}</h2>
+<p> Account Number: {{account.acc_no}}</p>
+<p> Ballance: ${{account.acc_ball}}</p> 
+<p> Phone: {{account.phone}}</p>
+<li> To transfer a certain amount of money click here <a href="{% url 'transfer' %}"> transfer </a></li>
+<hr />
+<li>To deposit any amount of money click here <a href="{% url 'deposit' %}"> deposit </a></li>
+<hr />
+<li>To withdraw your money click here <a href="{% url 'withdraw' %}"> withdraw </a></li>
+<hr />
+<li> to logout click here <a href="{% url 'logout' %}"> Logout</a>
+</body>
+</html>
