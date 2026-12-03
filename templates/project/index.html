@@ -15,10 +15,10 @@ style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:3p
 {{request.user.username|first|upper}}
 </div>
 {%endif%}
-<h2><i>{{request.user.username}} To Glofe's Online Banking </i></h2>
+<h2><i>Hi {{request.user.username}} Welcome To Glofe's Online Banking </i></h2>
 <h2> HI, {{request.user.username}}</h2>
 <p> Account Number: {{account.acc_no}}</p>
-<p> Ballance: ${{account.acc_ball}}</p> 
+<p> Balance: ${{account.acc_ball}}</p> 
 <p> Phone: {{account.phone}}</p>
 <li> To transfer a certain amount of money click here <a href="{% url 'transfer' %}"> transfer </a></li>
 <hr />
